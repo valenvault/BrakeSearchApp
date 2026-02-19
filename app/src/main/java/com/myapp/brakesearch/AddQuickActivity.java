@@ -1,0 +1,80 @@
+package com.myapp.brakesearch;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
+import android.database.sqlite.SQLiteDatabase;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+
+public class AddQuickActivity extends Activity {
+
+    EditText edtName, edtCode, edtPrice, edtBrand, edtCarton, edtCategory;
+    Button btnSave, btnCancel;
+
+    DatabaseHelper dbHelper;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_add_quick);
+
+        dbHelper = new DatabaseHelper(this);
+
+        edtName = findViewById(R.id.edtName);
+        edtCode = findViewById(R.id.edtCode);
+        edtPrice = findViewById(R.id.edtPrice);
+        edtBrand = findViewById(R.id.edtBrand);
+        edtCarton = findViewById(R.id.edtCarton);
+        edtCategory = findViewById(R.id.edtCategory);
+
+        btnSave = findViewById(R.id.btnSave);
+        btnCancel = findViewById(R.id.btnCancel);
+
+        btnSave.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                saveItem();
+            }
+        });
+
+        btnCancel.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
+    }
+
+    private void saveItem() {
+        String name = edtName.getText().toString().trim();
+        String code = edtCode.getText().toString().trim();
+        String price = edtPrice.getText().toString().trim();
+        String brand = edtBrand.getText().toString().trim();
+        String carton = edtCarton.getText().toString().trim();
+        String category = edtCategory.getText().toString().trim();
+
+        if (name.equals("") || code.equals("") || price.equals("")) {
+            showMessage("نام، کد و قیمت نباید خالی باشند");
+            return;
+        }
+
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        db.execSQL(
+            "INSERT INTO products (name, code, price, brand, carton, category) VALUES (?, ?, ?, ?, ?, ?)",
+            new Object[]{name, code, price, brand, carton, category}
+        );
+
+        showMessage("محصول با موفقیت اضافه شد");
+        finish();
+    }
+
+    private void showMessage(String msg) {
+        AlertDialog.Builder b = new AlertDialog.Builder(this);
+        b.setMessage(msg);
+        b.setPositiveButton("باشه", null);
+        b.show();
+    }
+}

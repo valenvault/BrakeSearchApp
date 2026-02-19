@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	package="com.myapp.brakesearch"
+	android:versionCode="1"
+	android:versionName="1.0">
+
+	<uses-sdk
+		android:minSdkVersion="14"
+		android:targetSdkVersion="29"/>
+
+	<application
+		android:allowBackup="true"
+		android:label="Brake Search"
+		android:theme="@android:style/Theme.Holo.Light">
+
+		<activity
+			android:name=".ProductListActivity">
+
+			<intent-filter>
+
+				<action
+					android:name="android.intent.action.MAIN"/>
+
+				<category
+					android:name="android.intent.category.LAUNCHER"/>
+
+			</intent-filter>
+
+		</activity>
+
+		<activity
+			android:name=".AddProductActivity"/>
+
+		<activity
+			android:name=".EditProductActivity"/>
+
+		<activity
+			android:name=".DeleteProductActivity"/>
+
+		<activity
+			android:name=".BulkAddActivity"/>
+
+		<activity
+			android:name=".AddQuickActivity"/>
+
+	</application>
+
+</manifest>
+

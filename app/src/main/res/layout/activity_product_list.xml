@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FAFAFA">
+
+    <!-- سرچ -->
+    <EditText
+    android:id="@+id/edtSearch"
+    android:hint="جستجو..."
+    android:layout_width="match_parent"
+    android:layout_height="50dp"
+    android:padding="12dp"
+    android:background="@drawable/bg_input_shadow"
+    android:textSize="16sp"
+    android:layout_marginBottom="16dp"/>
+    <!-- ردیف اول -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <Button
+            android:id="@+id/btnAddSingle"
+            android:text="افزودن تکی"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="50dp"
+            android:background="@drawable/btn_blue"
+            android:textColor="#FFFFFF"
+            android:layout_marginRight="8dp"/>
+
+        <Button
+            android:id="@+id/btnAddBulk"
+            android:text="افزودن گروهی"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="50dp"
+            android:background="@drawable/btn_green"
+            android:textColor="#FFFFFF"
+            android:layout_marginRight="8dp"/>
+
+        <Button
+            android:id="@+id/btnAddQuick"
+            android:text="افزودن سریع"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="50dp"
+            android:background="@drawable/btn_orange"
+            android:textColor="#FFFFFF"/>
+    </LinearLayout>
+
+    <!-- ردیف دوم -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp">
+
+        <Button
+            android:id="@+id/btnEditSelected"
+            android:text="ویرایش"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="50dp"
+            android:background="@drawable/btn_purple"
+            android:textColor="#FFFFFF"
+            android:layout_marginRight="8dp"/>
+
+        <Button
+            android:id="@+id/btnDeleteSingle"
+            android:text="حذف تکی"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="50dp"
+            android:background="@drawable/btn_red"
+            android:textColor="#FFFFFF"
+            android:layout_marginRight="8dp"/>
+
+        <Button
+            android:id="@+id/btnDeleteAll"
+            android:text="حذف گروهی"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="50dp"
+            android:background="@drawable/btn_darkred"
+            android:textColor="#FFFFFF"/>
+    </LinearLayout>
+
+    <!-- لیست کارت‌دار -->
+    <ListView
+        android:id="@+id/listView"
+        android:divider="#E0E0E0"
+        android:dividerHeight="1dp"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingTop="16dp"/>
+
+</LinearLayout>
